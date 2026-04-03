@@ -1,6 +1,8 @@
 import './App.css';
 import { useState } from 'react';
 
+const API_BASE_URL = 'http://localhost:8080';
+
 function Header() {
   return (
     <header>
@@ -55,7 +57,7 @@ function Chatbot() {
     setResponse('');
 
     try {
-      const res = await fetch('http://localhost:8080/api/v1/rag/query/stream', {
+      const res = await fetch(`${API_BASE_URL}/api/v1/rag/query/stream`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ query: trimmed, maxResults: 4, model: 'gpt-4o-mini' }),
